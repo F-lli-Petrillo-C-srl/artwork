@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pubblicità di Novembre · F.lli Petrillo &amp; C. srl</title>
+<title>Pubblicità di Dicembre · F.lli Petrillo &amp; C. srl</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0085FF">
 <link rel="icon" type="image/png" href="icone/favicon-32.png">
@@ -161,7 +161,7 @@
 <header>
   <div class="head-in">
     <div class="logo-box"><div class="logo" role="img" aria-label="F.lli Petrillo &amp; C. srl"></div><span class="luccichio" aria-hidden="true" onanimationend="this.remove()"></span><span class="tricolore" aria-hidden="true"></span></div>
-    <h1>Pubblicità di Novembre</h1>
+    <h1>Pubblicità di Dicembre</h1>
   </div>
 </header>
 
@@ -196,7 +196,8 @@
 
   // ---------- testi: dal codice del listino a un nome leggibile
   const MARCHE = [['PALETTE SYOSS','Syoss'],['BIO PRESTO','Bio Presto'],['LINES SPEC.','Lines Specialist'],['ACE','Ace'],['GOT2B','got2b'],
-    ['COLORERIA','Coloreria Italiana'],['TAMPAX','Tampax'],['PAMPERS','Pampers'],['LINES','Lines']];
+    ['COLORERIA','Coloreria Italiana'],['TAMPAX','Tampax'],['PAMPERS','Pampers'],['LINES','Lines'],
+    ['CAPITANO','Pasta del Capitano'],['TESTAN.SYOSS','Syoss'],['COLLA UHU','UHU'],['LABELLO','Labello'],['NIVEA','Nivea'],['DIXAN','Dixan'],['SYOSS','Syoss']];
   function marca(d){
     for(const [k, v] of MARCHE) if(d.startsWith(k+' ')) return [v, d.slice(k.length+1)];
     const m = d.match(/^(\S+)\s+(.*)$/); if(!m) return ['', d];
@@ -206,7 +207,8 @@
   const ABBR = {'PAV.':'Pavimenti','LAV.':'Lavatrice','CAND.':'Candeggina','IGIENIZZ.':'Igienizzante','DISINFETT.':'Disinfettante','CONC.':'Concentrato',
     'AMM.':'Ammorbidente','SGRASS.':'Sgrassatore','PROF.':'Profumo','CLASS.':'Classico','DENT.':'Dentifricio','SALV.':'Salviette',
     'PANN.':'Pannolini','MUT.':'Mutandino','SH.':'Shampoo','BALS.':'Balsamo','MASCH.':'Maschera','COL.':'Colorazione','RIPIEG.':'Ripiegati',
-    'DIST.':'Distesi','INTERV.':'Intervallo','TAVOL.':'Tavolette','BRILL.':'Brillantante','M/USO':'Multiuso','STYL.':'Styling','PR/SLIP':'Proteggislip','ANATOM.':'Anatomico'};
+    'DIST.':'Distesi','INTERV.':'Intervallo','TAVOL.':'Tavolette','BRILL.':'Brillantante','M/USO':'Multiuso','STYL.':'Styling','PR/SLIP':'Proteggislip','ANATOM.':'Anatomico',
+    'S/LUNA':'Sole e Luna','SPAZZ.':'Spazzolino','SPAZZ.+COP.':'Spazzolino con cappuccio','COLLUT.':'Collutorio','DEO':'Deodorante','SPR.':'Spray','LEGG.':'Leggeri','RITOCCO':'Ritocco','PERMAN.':'Permanente'};
   function nome(resto){
     return resto.replace(/\.(?=[A-Z]{2})/g, '. ').split(/\s+/).map((w, i) => {
       if(ABBR[w]) return ABBR[w];
@@ -304,7 +306,7 @@
     const marche = [...new Set(a.partecipano.map(p => p.marca))].filter(Boolean).sort((x, y) => x.localeCompare(y));
     $('panIn').innerHTML =
       '<img class="pan-img" id="panImg" src="'+a.immagine+'" width="'+a.misure[0]+'" height="'+a.misure[1]+'" alt="'+esc(a.titolo)+'" decoding="async" style="background:url(\''+a.anteprima+'\') center/cover">'+
-      '<div class="mecc" style="animation-delay:.08s"><div class="val">'+ICONA_CAL+esc(a.validita)+'</div>'+a.meccanica.map(x => '<p>'+esc(x)+'</p>').join('')+'</div>'+
+      '<div class="mecc" style="animation-delay:.08s">'+(a.validita ? '<div class="val">'+ICONA_CAL+esc(a.validita)+'</div>' : '')+a.meccanica.map(x => '<p>'+esc(x)+'</p>').join('')+'</div>'+
       '<div class="prodotti" id="vetrina" style="animation:none;margin-top:18px">'+a.in_artwork.map((p, k) => card(p, 'v'+k)).join('')+'</div>'+
       (a.partecipano.length ?
         (marche.length > 1 ? '<div class="filtri" id="filtri" style="animation:none;margin-top:18px"><button class="si" data-m="">Tutte</button>'+marche.map(x => '<button data-m="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>' : '')+
